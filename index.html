@@ -61,7 +61,8 @@ main{padding-top:24px;padding-bottom:64px}
 .qh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:"Libre Franklin",sans-serif;font-size:14px;color:var(--mut);margin-bottom:12px}
 .qh b{color:var(--wine2);font-size:15px}
 .qh .nb{font-weight:500;color:var(--mut);font-size:13px}
-.prog{margin:0 0 10px}
+.prog{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.grid[hidden]{display:none}
 :root[data-theme=dark] .qh b{color:#ff9fb3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qh b{color:#ff9fb3}}
 .enun{font-size:17px;margin:0 0 12px;max-width:70ch}
@@ -166,8 +167,8 @@ body.read #vObj{max-width:820px;margin:0 auto}
 <section id="vObj">
  <p class="hint khint">Atalhos como no TEC: <span class="kbd">A</span>–<span class="kbd">E</span> marcam, a mesma tecla duas vezes risca, <span class="kbd">Enter</span> resolve, <span class="kbd">←</span> <span class="kbd">→</span> navegam. <button class="ic" id="hlpB" type="button">Ver todos (?)</button></p>
  <div class="chips" id="chips"></div>
- <p class="hint prog" id="prog"></p>
- <div class="grid" id="grid" aria-label="Navegação pelas questões"></div>
+ <p class="hint prog"><span id="prog"></span> <button class="ic" id="bMapa" type="button" aria-expanded="false" aria-controls="grid">Mapa de questões</button></p>
+ <div class="grid" id="grid" aria-label="Navegação pelas questões" hidden></div>
  <article class="q" id="qBox"></article>
  <div class="bar">
   <button class="btn sec" id="prev">Anterior</button>
@@ -373,6 +374,7 @@ $('qBox').addEventListener('click',e=>{
  else if(e.target.closest('#bAlt'))alterar();
  else if(e.target.closest('#bInfo')){showInfo=!showInfo;renderQ()}
 });
+$('bMapa').addEventListener('click',()=>{const g=$('grid'),b=$('bMapa');g.hidden=!g.hidden;b.setAttribute('aria-expanded',String(!g.hidden));b.textContent=g.hidden?'Mapa de questões':'Ocultar mapa'});
 $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 function openHelp(){$('hlp').hidden=false;$('hlpX').focus()}
