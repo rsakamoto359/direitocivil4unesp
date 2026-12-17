@@ -202,6 +202,7 @@ body.read #vObj{max-width:820px;margin:0 auto}
   <tr><td>Mesma tecla 2×</td><td>Riscar a alternativa (de novo, desfaz)</td></tr>
   <tr><td><span class="kbd">Enter</span></td><td>Resolver a questão</td></tr>
   <tr><td><span class="kbd">O</span></td><td>Ver ou ocultar o comentário</td></tr>
+  <tr><td><span class="kbd">R</span></td><td>Alterar a resposta de uma questão já resolvida</td></tr>
  </tbody></table>
  <h3>Demais recursos</h3>
  <table><tbody>
@@ -259,9 +260,9 @@ const D=JSON.parse(document.getElementById('dataDis').textContent);
 const L='ABCDE';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K='dciv4-v1';
-let st={ans:{},cur:0,tema:'Todos',sim:null,simDone:false,dis:{},ts:{a:{},d:{}},simT:0,resetAt:0,pend:{},cut:{},fav:{},favT:{},read:false,sent:{}};
+let st={ans:{},cur:0,tema:'Todos',sim:null,simDone:false,dis:{},ts:{a:{},d:{}},simT:0,resetAt:0,pend:{},cut:{},fav:{},favT:{},read:false,sent:{},sentL:{},prev:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-st.pend=st.pend||{};st.cut=st.cut||{};st.fav=st.fav||{};st.favT=st.favT||{};st.ts=st.ts||{};st.ts.a=st.ts.a||{};st.ts.d=st.ts.d||{};st.simT=st.simT||0;st.sent=st.sent||{};st.resetAt=st.resetAt||0;
+st.pend=st.pend||{};st.cut=st.cut||{};st.fav=st.fav||{};st.favT=st.favT||{};st.ts=st.ts||{};st.ts.a=st.ts.a||{};st.ts.d=st.ts.d||{};st.simT=st.simT||0;st.sent=st.sent||{};st.sentL=st.sentL||{};st.prev=st.prev||{};st.resetAt=st.resetAt||0;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const temas=['Todos','Favoritas',...new Set(Q.map(q=>q.tema))];
 const vis=()=>Q.map((q,i)=>i).filter(i=>st.tema==='Todos'||(st.tema==='Favoritas'?st.fav[i]:Q[i].tema===st.tema));
@@ -325,10 +326,10 @@ function renderQ(){
  h+=`<p class="enun">${esc(q.enunciado)}</p><p class="cmd">${esc(q.comando)}</p><div class="alts">${altsO(q,i)}</div>`;
  if(ch){
   const ok=ch===q.gabarito;
-  h+=`<div class="res2"><h3 class="${ok?'ok':'no'}">${ok?'Você acertou.':'Você errou.'} Gabarito: ${q.gabarito}</h3><button class="btn sec" id="bCom" type="button">${showCom?'Ocultar comentário':'Ver comentário'} (O)</button></div>`+estHTML(i,ch);
+  h+=`<div class="res2"><h3 class="${ok?'ok':'no'}">${ok?'Você acertou.':'Você errou.'} Gabarito: ${q.gabarito}</h3><button class="btn sec" id="bCom" type="button">${showCom?'Ocultar comentário':'Ver comentário'} (O)</button><button class="btn sec" id="bAlt" type="button">Alterar resposta (R)</button></div>`+estHTML(i,ch);
   if(showCom)h+=`<div class="com"><p class="art">${esc(q.artigos)}</p><p>${esc(q.fundamento)}</p></div>`;
  }else{
-  h+=`<div class="res2"><button class="btn" id="bRes" type="button" ${st.pend[i]?'':'disabled'}>Resolver (Enter)</button></div><p class="flash" id="flash" aria-live="polite"></p>`;
+  h+=`<div class="res2"><button class="btn" id="bRes" type="button" ${st.pend[i]?'':'disabled'}>Resolver (Enter)</button></div><p class="flash" id="flash" aria-live="polite">${st.prev&&st.prev[i]?`Antes você marcou ${st.prev[i]}. Escolha a nova alternativa e resolva de novo.`:''}</p>`;
  }
  $('qBox').innerHTML=h;
  const p=v.indexOf(i);$('prev').disabled=p<=0;$('next').disabled=p>=v.length-1;
@@ -348,7 +349,14 @@ function toggleCut(l){const i=st.cur;let cut=st.cut[i]||'';if(cut.includes(l))st
 function resolve(){
  const i=st.cur;if(st.ans[i])return;
  const l=st.pend[i];if(!l){const f=$('flash');if(f)f.textContent='Selecione uma alternativa antes de resolver.';return}
- st.ans[i]=l;st.ts.a[i]=Date.now();delete st.pend[i];showCom=false;save();renderQ();enviarEst();
+ st.ans[i]=l;st.ts.a[i]=Date.now();delete st.pend[i];delete st.prev[i];showCom=false;save();renderQ();
+ trocarEst(i,l);enviarEst();
+}
+// Desfaz a resolução para responder de novo (ex.: tecla errada). O registro de "quando" fica em ts.a para a sincronização saber que a resposta foi apagada.
+function alterar(){
+ const i=st.cur,old=st.ans[i];if(!old)return;
+ st.prev[i]=old;delete st.ans[i];st.ts.a[i]=Date.now();st.pend[i]=old;showCom=false;save();renderQ();
+ const b=$('bRes');if(b)b.focus();
 }
 function toggleFav(){const i=st.cur;st.fav[i]=!st.fav[i];if(!st.fav[i])delete st.fav[i];st.favT[i]=Date.now();save();chips();renderQ()}
 function unres(){return vis().filter(i=>!st.ans[i])}
@@ -362,6 +370,7 @@ $('qBox').addEventListener('click',e=>{
  if(e.target.closest('#bRes'))resolve();
  else if(e.target.closest('#bCom')){showCom=!showCom;renderQ()}
  else if(e.target.closest('#bFav'))toggleFav();
+ else if(e.target.closest('#bAlt'))alterar();
  else if(e.target.closest('#bInfo')){showInfo=!showInfo;renderQ()}
 });
 $('prev').addEventListener('click',()=>step(-1));
@@ -393,6 +402,7 @@ document.addEventListener('keydown',e=>{
  else if(kl==='z')tema(-1);
  else if(kl==='o'){if(st.ans[st.cur]){showCom=!showCom;renderQ()}}
  else if(kl==='m')toggleFav();
+ else if(kl==='r')alterar();
  else if(kl==='i'){showInfo=!showInfo;renderQ()}
  else if(kl==='k')setRead(!st.read);
  else if(k==='?')openHelp();
@@ -448,9 +458,16 @@ async function enviarEst(){
  enviando=true;
  try{
   const p=await fetch(API,{method:'POST',body:JSON.stringify({action:'resp',r})}).then(x=>x.json());
-  if(p.ok){for(const [i] of r)st.sent[i]=1;save();aplicarEst(p.stats)}
+  if(p.ok){const agora=Date.now();for(const [i,l] of r){st.sent[i]=1;st.sentL[i]=[l,agora]}save();aplicarEst(p.stats)}
  }catch(e){}
  enviando=false;
+}
+// Se a pessoa alterar a resposta até 2 minutos depois de enviá-la (tecla errada), a estatística troca a letra em vez de contar de novo.
+const JANELA_TROCA=2*60*1000;
+async function trocarEst(i,nova){
+ const s=st.sentL[i];if(!estOn||!s||s[0]===nova||Date.now()-s[1]>JANELA_TROCA)return;
+ const de=s[0];st.sentL[i]=[nova,s[1]];save();
+ try{const p=await fetch(API,{method:'POST',body:JSON.stringify({action:'troca',q:+i,de,para:nova})}).then(x=>x.json());if(p.ok)aplicarEst(p.stats);else{st.sentL[i]=s;save()}}catch(e){st.sentL[i]=s;save()}
 }
 const WK=K+'-quem';
 let who=null;try{who=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){}
@@ -464,7 +481,7 @@ function merge(L,R){
  const ans={},ta={},dis={},td={};
  for(const S of [L,R]){
   const sa=(S.ts&&S.ts.a)||{},sd=(S.ts&&S.ts.d)||{};
-  for(const [i,v] of Object.entries(S.ans||{})){const t=sa[i]||0;if(ra&&t<=ra)continue;if(!(i in ta)||t>ta[i]){ans[i]=v;ta[i]=t}}
+  for(const i of new Set([...Object.keys(S.ans||{}),...Object.keys(sa)])){const t=sa[i]||0;if(ra&&t<=ra)continue;if(!(i in ta)||t>ta[i]){ta[i]=t;const v=(S.ans||{})[i];if(v)ans[i]=v;else delete ans[i]}}
   for(const [i,v] of Object.entries(S.dis||{})){const t=sd[i]||0;if(!(i in td)||t>td[i]){dis[i]=v;td[i]=t}}
  }
  const fav={},favT={};
