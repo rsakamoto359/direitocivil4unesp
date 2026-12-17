@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Direito Civil IV: questões</title>
-<meta name="claude:search" content="Banco ampliado de questões, com login por nome e PIN para sincronizar o progresso entre aparelhos de Direito Civil IV sobre contratos em espécie: compra e venda e cláusulas especiais, doação, locação, comodato, mútuo, transporte e seguro. O estudante responde questões objetivas no estilo VUNESP com correção e comentário imediatos, faz um simulado de 8 questões e treina questões discursivas com espelho de resposta. Visual de caderno de prova com faixa vinho, cartões de questão e grade de progresso.">
+<meta name="claude:search" content="Banco ampliado de questões, com atalhos de teclado no estilo do TEC Concursos e login por nome e PIN para sincronizar o progresso entre aparelhos de Direito Civil IV sobre contratos em espécie: compra e venda e cláusulas especiais, doação, locação, comodato, mútuo, transporte e seguro. O estudante responde questões objetivas no estilo VUNESP com correção e comentário imediatos, faz um simulado de 8 questões e treina questões discursivas com espelho de resposta. Visual de caderno de prova com faixa vinho, cartões de questão e grade de progresso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -126,7 +126,35 @@ main{padding-top:24px;padding-bottom:64px}
 <main class="band">
 <div class="wrap">
 
+<style>
+.altw{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:stretch}
+.cut{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:10px;display:grid;place-items:center;padding:0}
+.cut:hover{color:var(--ink);border-color:var(--wine2)}
+.cut svg{width:20px;height:20px}
+.altw.x .alt{opacity:.45}.altw.x .alt>span:last-child{text-decoration:line-through}
+.altw.x .cut{color:var(--no);border-color:var(--no)}
+.tools{display:flex;gap:6px;align-items:center}
+.ic{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700}
+.ic[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1d1517}
+.info{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-family:"Libre Franklin",sans-serif;font-size:14px}
+.kbd{display:inline-block;min-width:26px;text-align:center;font:700 13px/1 "Libre Franklin",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:5px 6px;background:var(--bg);color:var(--ink)}
+.res2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.res2 h3{margin:0;font-size:18px}.res2 h3.ok{color:var(--ok)}.res2 h3.no{color:var(--no)}
+.com{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.com p{max-width:72ch;margin:0 0 8px}
+.flash{font-family:"Libre Franklin",sans-serif;font-size:14px;color:var(--no);min-height:20px;margin:10px 0 0}
+#hlp,#goto{position:fixed;inset:0;background:rgba(20,10,12,.55);display:grid;place-items:center;padding:16px;z-index:20}
+#hlp[hidden],#goto[hidden]{display:none}
+.dlg{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px 24px;max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h2{margin:0 0 12px;font-size:22px}.dlg h3{margin:16px 0 6px;font-size:15px;color:var(--wine2)}
+.dlg table{width:100%;border-collapse:collapse;font-family:"Libre Franklin",sans-serif;font-size:14px}
+.dlg td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}.dlg td:first-child{white-space:nowrap;width:1%;padding-right:14px}
+#gN{font:18px "Libre Franklin",sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0 12px}
+body.read header,body.read #sync,body.read #chips,body.read #grid,body.read .bar,body.read .khint{display:none}
+body.read .enun,body.read .alt{font-size:19px}
+body.read #vObj{max-width:820px;margin:0 auto}
+</style>
 <section id="vObj">
+ <p class="hint khint">Atalhos como no TEC: <span class="kbd">A</span>–<span class="kbd">E</span> marcam, a mesma tecla duas vezes risca, <span class="kbd">Enter</span> resolve, <span class="kbd">←</span> <span class="kbd">→</span> navegam. <button class="ic" id="hlpB" type="button">Ver todos (?)</button></p>
  <div class="chips" id="chips"></div>
  <div class="grid" id="grid" aria-label="Navegação pelas questões"></div>
  <article class="q" id="qBox"></article>
@@ -143,6 +171,43 @@ main{padding-top:24px;padding-bottom:64px}
 .res span{font-family:"Libre Franklin",sans-serif}
 .sq{margin-bottom:18px}
 </style>
+<div id="hlp" hidden role="dialog" aria-modal="true" aria-labelledby="hlpT"><div class="dlg">
+ <h2 id="hlpT">Teclas de atalho</h2>
+ <h3>Navegação</h3>
+ <table><tbody>
+  <tr><td><span class="kbd">→</span></td><td>Questão seguinte</td></tr>
+  <tr><td><span class="kbd">←</span></td><td>Questão anterior</td></tr>
+  <tr><td><span class="kbd">L</span></td><td>Questão aleatória não resolvida</td></tr>
+  <tr><td><span class="kbd">N</span></td><td>Próxima questão não resolvida</td></tr>
+  <tr><td><span class="kbd">P</span></td><td>Ir diretamente para uma questão</td></tr>
+  <tr><td><span class="kbd">X</span></td><td>Tópico seguinte</td></tr>
+  <tr><td><span class="kbd">Z</span></td><td>Tópico anterior</td></tr>
+ </tbody></table>
+ <h3>Resolvendo questões</h3>
+ <table><tbody>
+  <tr><td><span class="kbd">1</span>–<span class="kbd">5</span> ou <span class="kbd">A</span>–<span class="kbd">E</span></td><td>Selecionar alternativa</td></tr>
+  <tr><td>Mesma tecla 2×</td><td>Riscar a alternativa (de novo, desfaz)</td></tr>
+  <tr><td><span class="kbd">Enter</span></td><td>Resolver a questão</td></tr>
+  <tr><td><span class="kbd">O</span></td><td>Ver ou ocultar o comentário</td></tr>
+ </tbody></table>
+ <h3>Demais recursos</h3>
+ <table><tbody>
+  <tr><td><span class="kbd">M</span></td><td>Favoritar a questão (filtro “Favoritas”)</td></tr>
+  <tr><td><span class="kbd">I</span></td><td>Informações da questão (assunto e artigos)</td></tr>
+  <tr><td><span class="kbd">K</span></td><td>Modo leitura</td></tr>
+  <tr><td><span class="kbd">?</span></td><td>Abrir esta ajuda</td></tr>
+  <tr><td><span class="kbd">Esc</span></td><td>Fechar janelas</td></tr>
+ </tbody></table>
+ <p class="hint" style="margin-top:14px">Os atalhos funcionam na aba Objetivas e ficam desligados enquanto você digita em algum campo.</p>
+ <button class="btn" id="hlpX" type="button">Fechar</button>
+</div></div>
+<div id="goto" hidden role="dialog" aria-modal="true" aria-labelledby="gT"><form class="dlg" id="gF">
+ <h2 id="gT">Ir para a questão</h2>
+ <label class="hint" for="gN">Número (1 a <span id="gMax"></span>)</label>
+ <input id="gN" type="number" inputmode="numeric" min="1">
+ <button class="btn" type="submit">Ir</button> <button class="btn sec" type="button" id="gX">Cancelar</button>
+</form></div>
+
 <section id="vSim" hidden>
  <p class="hint">Oito questões sorteadas, como na prova. Responda todas e corrija no final. Os comentários só aparecem depois da correção.</p>
  <div id="simRes"></div>
@@ -181,12 +246,12 @@ const D=JSON.parse(document.getElementById('dataDis').textContent);
 const L='ABCDE';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K='dciv4-v1';
-let st={ans:{},cur:0,tema:'Todos',sim:null,simDone:false,dis:{},ts:{a:{},d:{}},simT:0,resetAt:0};
+let st={ans:{},cur:0,tema:'Todos',sim:null,simDone:false,dis:{},ts:{a:{},d:{}},simT:0,resetAt:0,pend:{},cut:{},fav:{},favT:{},read:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-st.ts=st.ts||{};st.ts.a=st.ts.a||{};st.ts.d=st.ts.d||{};st.simT=st.simT||0;st.resetAt=st.resetAt||0;
+st.pend=st.pend||{};st.cut=st.cut||{};st.fav=st.fav||{};st.favT=st.favT||{};st.ts=st.ts||{};st.ts.a=st.ts.a||{};st.ts.d=st.ts.d||{};st.simT=st.simT||0;st.resetAt=st.resetAt||0;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-const temas=['Todos',...new Set(Q.map(q=>q.tema))];
-const vis=()=>Q.map((q,i)=>i).filter(i=>st.tema==='Todos'||Q[i].tema===st.tema);
+const temas=['Todos','Favoritas',...new Set(Q.map(q=>q.tema))];
+const vis=()=>Q.map((q,i)=>i).filter(i=>st.tema==='Todos'||(st.tema==='Favoritas'?st.fav[i]:Q[i].tema===st.tema));
 const $=id=>document.getElementById(id);
 
 function stats(){
@@ -213,19 +278,104 @@ function fbHTML(q,chosen){
  return `<div class="fb"><h3 class="${ok?'ok':'no'}">${ok?'Correta.':'Errada.'} Gabarito: ${q.gabarito}</h3><p class="art">${esc(q.artigos)}</p><p>${esc(q.fundamento)}</p></div>`;
 }
 function qHead(q,i,s){return `<div class="qh"><b>Questão ${i+1}</b><span>${esc(q.tema)}${s?' · '+esc(q.assunto):''}</span></div>`}
+const CUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>';
+let showCom=false,showInfo=false;
+function altsO(q,i){
+ const ch=st.ans[i],done=!!ch,sel=st.pend[i],cut=st.cut[i]||'';
+ return q.alternativas.map((a,k)=>{
+  const l=L[k];let c='';
+  if(done){if(l===q.gabarito)c='ok';else if(l===ch)c='no';}else if(l===sel)c='sel';
+  const x=!done&&cut.includes(l);
+  const why=done&&l!==q.gabarito?`<small>${esc(a.erro||'')}</small>`:'';
+  return `<div class="altw ${x?'x':''}"><button class="alt ${c}" data-l="${l}" ${done?'disabled':''} aria-pressed="${l===sel}"><span class="l">${l}</span><span>${esc(a.t)}${why}</span></button>${done?'<span></span>':`<button class="cut" data-cut="${l}" aria-label="${x?'Desfazer risco da':'Riscar a'} alternativa ${l}" title="Riscar">${CUT}</button>`}</div>`;
+ }).join('');
+}
 function renderQ(){
- const v=vis(); if(!v.includes(st.cur))st.cur=v[0];
- const i=st.cur,q=Q[i],ch=st.ans[i];
- $('qBox').innerHTML=qHead(q,i,!!ch)+`<p class="enun">${esc(q.enunciado)}</p><p class="cmd">${esc(q.comando)}</p><div class="alts">${altsHTML(q,ch,!!ch,'o')}</div>`+(ch?fbHTML(q,ch):'');
+ const v=vis();
+ if(!v.length){$('qBox').innerHTML='<p class="enun">Nenhuma questão neste filtro ainda. Use <span class="kbd">M</span> ou a estrela para favoritar questões.</p>';$('prev').disabled=$('next').disabled=true;grid();stats();return}
+ if(!v.includes(st.cur))st.cur=v[0];
+ const i=st.cur,q=Q[i],ch=st.ans[i],fav=!!st.fav[i];
+ let h=`<div class="qh"><b>Questão ${i+1}</b><span class="tools"><span>${esc(q.tema)}${ch?' · '+esc(q.assunto):''}</span><button class="ic" id="bInfo" type="button" aria-pressed="${showInfo}" title="Informações (I)">i</button><button class="ic" id="bFav" type="button" aria-pressed="${fav}" title="Favoritar (M)" aria-label="${fav?'Remover dos favoritos':'Favoritar'}">${fav?'★':'☆'}</button></span></div>`;
+ if(showInfo)h+=`<p class="info"><b>Assunto:</b> ${esc(q.assunto)}<br><b>Dispositivos:</b> ${esc(q.artigos)}</p>`;
+ h+=`<p class="enun">${esc(q.enunciado)}</p><p class="cmd">${esc(q.comando)}</p><div class="alts">${altsO(q,i)}</div>`;
+ if(ch){
+  const ok=ch===q.gabarito;
+  h+=`<div class="res2"><h3 class="${ok?'ok':'no'}">${ok?'Você acertou.':'Você errou.'} Gabarito: ${q.gabarito}</h3><button class="btn sec" id="bCom" type="button">${showCom?'Ocultar comentário':'Ver comentário'} (O)</button></div>`;
+  if(showCom)h+=`<div class="com"><p class="art">${esc(q.artigos)}</p><p>${esc(q.fundamento)}</p></div>`;
+ }else{
+  h+=`<div class="res2"><button class="btn" id="bRes" type="button" ${st.pend[i]?'':'disabled'}>Resolver (Enter)</button></div><p class="flash" id="flash" aria-live="polite"></p>`;
+ }
+ $('qBox').innerHTML=h;
  const p=v.indexOf(i);$('prev').disabled=p<=0;$('next').disabled=p>=v.length-1;
  grid();stats();
 }
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.tema=b.dataset.t;const v=vis();st.cur=v[0];save();chips();renderQ()});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cur=+b.dataset.i;save();renderQ()});
-$('qBox').addEventListener('click',e=>{const b=e.target.closest('.alt');if(!b||b.disabled)return;st.ans[st.cur]=b.dataset.l;st.ts.a[st.cur]=Date.now();save();renderQ()});
-$('prev').addEventListener('click',()=>{const v=vis(),p=v.indexOf(st.cur);if(p>0){st.cur=v[p-1];save();renderQ();$('qBox').scrollIntoView({block:'start'})}});
-$('next').addEventListener('click',()=>{const v=vis(),p=v.indexOf(st.cur);if(p<v.length-1){st.cur=v[p+1];save();renderQ();$('qBox').scrollIntoView({block:'start'})}});
-$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){st.ans={};st.ts.a={};st.resetAt=Date.now();delete b.dataset.c;b.textContent='Zerar respostas';save();renderQ()}else{b.dataset.c=1;b.textContent='Confirmar: zerar tudo?'}});
+function go(i,scroll){if(i==null)return;st.cur=i;showCom=false;save();renderQ();if(scroll)$('qBox').scrollIntoView({block:'nearest'})}
+function step(d){const v=vis(),p=v.indexOf(st.cur),n=p+d;if(n>=0&&n<v.length)go(v[n],true)}
+function pick(l){
+ const i=st.cur;if(st.ans[i])return;
+ let cut=st.cut[i]||'';
+ if(cut.includes(l)){st.cut[i]=cut.replace(l,'');}
+ else if(st.pend[i]===l){delete st.pend[i];st.cut[i]=cut+l;}
+ else st.pend[i]=l;
+ save();renderQ();
+}
+function toggleCut(l){const i=st.cur;let cut=st.cut[i]||'';if(cut.includes(l))st.cut[i]=cut.replace(l,'');else{st.cut[i]=cut+l;if(st.pend[i]===l)delete st.pend[i]}save();renderQ()}
+function resolve(){
+ const i=st.cur;if(st.ans[i])return;
+ const l=st.pend[i];if(!l){const f=$('flash');if(f)f.textContent='Selecione uma alternativa antes de resolver.';return}
+ st.ans[i]=l;st.ts.a[i]=Date.now();delete st.pend[i];showCom=false;save();renderQ();
+}
+function toggleFav(){const i=st.cur;st.fav[i]=!st.fav[i];if(!st.fav[i])delete st.fav[i];st.favT[i]=Date.now();save();chips();renderQ()}
+function unres(){return vis().filter(i=>!st.ans[i])}
+function tema(d){const k=temas.indexOf(st.tema);st.tema=temas[(k+d+temas.length)%temas.length];showCom=false;const v=vis();if(v.length)st.cur=v[0];save();chips();renderQ()}
+function setRead(on){st.read=on;document.body.classList.toggle('read',on);save()}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.tema=b.dataset.t;const v=vis();if(v.length)st.cur=v[0];showCom=false;save();chips();renderQ()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(+b.dataset.i)});
+$('qBox').addEventListener('click',e=>{
+ const c=e.target.closest('.cut');if(c){toggleCut(c.dataset.cut);return}
+ const b=e.target.closest('.alt');if(b&&!b.disabled){const i=st.cur,l=b.dataset.l;if(st.pend[i]===l)delete st.pend[i];else{st.pend[i]=l;st.cut[i]=(st.cut[i]||'').replace(l,'')}save();renderQ();return}
+ if(e.target.closest('#bRes'))resolve();
+ else if(e.target.closest('#bCom')){showCom=!showCom;renderQ()}
+ else if(e.target.closest('#bFav'))toggleFav();
+ else if(e.target.closest('#bInfo')){showInfo=!showInfo;renderQ()}
+});
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+function openHelp(){$('hlp').hidden=false;$('hlpX').focus()}
+function closeDlg(){$('hlp').hidden=true;$('goto').hidden=true}
+$('hlpB').addEventListener('click',openHelp);$('hlpX').addEventListener('click',closeDlg);
+$('hlp').addEventListener('click',e=>{if(e.target.id==='hlp')closeDlg()});
+$('goto').addEventListener('click',e=>{if(e.target.id==='goto')closeDlg()});
+$('gX').addEventListener('click',closeDlg);
+$('gF').addEventListener('submit',e=>{e.preventDefault();const n=parseInt($('gN').value,10);if(n>=1&&n<=Q.length){if(!vis().includes(n-1)){st.tema='Todos';chips()}closeDlg();go(n-1,true)}else $('gN').select()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeDlg();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ if(!$('hlp').hidden||!$('goto').hidden)return;
+ if($('vObj').hidden)return;
+ const k=e.key,kl=k.length===1?k.toLowerCase():k;
+ const map={'1':'A','2':'B','3':'C','4':'D','5':'E',a:'A',b:'B',c:'C',d:'D',e:'E'};
+ let done=true;
+ if(k==='ArrowRight')step(1);
+ else if(k==='ArrowLeft')step(-1);
+ else if(map[kl])pick(map[kl]);
+ else if(k==='Enter'){if(t&&t.tagName==='BUTTON'&&t.id!=='bRes'&&!t.classList.contains('alt'))return;resolve()}
+ else if(kl==='l'){const u=unres();if(u.length)go(u[Math.floor(Math.random()*u.length)],true)}
+ else if(kl==='n'){const v=vis(),u=unres();if(u.length){const p=v.indexOf(st.cur);go(u.find(i=>v.indexOf(i)>p)??u[0],true)}}
+ else if(kl==='p'){$('gMax').textContent=Q.length;$('gN').value='';$('goto').hidden=false;$('gN').focus()}
+ else if(kl==='x')tema(1);
+ else if(kl==='z')tema(-1);
+ else if(kl==='o'){if(st.ans[st.cur]){showCom=!showCom;renderQ()}}
+ else if(kl==='m')toggleFav();
+ else if(kl==='i'){showInfo=!showInfo;renderQ()}
+ else if(kl==='k')setRead(!st.read);
+ else if(k==='?')openHelp();
+ else done=false;
+ if(done)e.preventDefault();
+});
+document.body.classList.toggle('read',!!st.read);
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){st.ans={};st.ts.a={};st.pend={};st.cut={};st.resetAt=Date.now();delete b.dataset.c;b.textContent='Zerar respostas';save();renderQ()}else{b.dataset.c=1;b.textContent='Confirmar: zerar tudo?'}});
 
 function newSim(){
  const idx=Q.map((q,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
@@ -265,7 +415,7 @@ const norm=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\
 async function makeId(nome,pin){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dciv4|'+norm(nome)+'|'+pin));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function msg(t,c){const m=$('sMsg');m.textContent=t;m.className=c||''}
 function showWho(){ $('sIn').hidden=!!who;$('sOn').hidden=!who;if(who)$('sWho').textContent=who.nome }
-function pack(){return {ans:st.ans,dis:st.dis,sim:st.sim,simDone:st.simDone,ts:st.ts,simT:st.simT,resetAt:st.resetAt}}
+function pack(){return {ans:st.ans,dis:st.dis,sim:st.sim,simDone:st.simDone,ts:st.ts,simT:st.simT,resetAt:st.resetAt,fav:st.fav,favT:st.favT}}
 function merge(L,R){
  const ra=Math.max(L.resetAt||0,R.resetAt||0);
  const ans={},ta={},dis={},td={};
@@ -274,8 +424,11 @@ function merge(L,R){
   for(const [i,v] of Object.entries(S.ans||{})){const t=sa[i]||0;if(ra&&t<=ra)continue;if(!(i in ta)||t>ta[i]){ans[i]=v;ta[i]=t}}
   for(const [i,v] of Object.entries(S.dis||{})){const t=sd[i]||0;if(!(i in td)||t>td[i]){dis[i]=v;td[i]=t}}
  }
+ const fav={},favT={};
+ for(const S of [L,R])for(const [i,t] of Object.entries(S.favT||{})){if(!(i in favT)||t>favT[i]){favT[i]=t;if((S.fav||{})[i])fav[i]=true;else delete fav[i]}}
+ for(const S of [L,R])for(const i of Object.keys(S.fav||{}))if(!(i in favT))fav[i]=true;
  const useR=(R.simT||0)>(L.simT||0)&&R.sim;
- return {ans,dis,ts:{a:ta,d:td},resetAt:ra,sim:useR?R.sim:L.sim,simDone:useR?!!R.simDone:L.simDone,simT:Math.max(L.simT||0,R.simT||0)};
+ return {ans,dis,ts:{a:ta,d:td},resetAt:ra,sim:useR?R.sim:L.sim,simDone:useR?!!R.simDone:L.simDone,simT:Math.max(L.simT||0,R.simT||0),fav,favT};
 }
 let busy=false;
 async function sync(){
@@ -288,7 +441,7 @@ async function sync(){
   Object.assign(st,merge(pack(),g.data||{}));save();
   const p=await fetch(API,{method:'POST',body:JSON.stringify({id:who.id,data:pack()})}).then(r=>r.json());
   if(!p.ok)throw new Error(p.error||'gravação');
-  chips();renderQ();renderDis();if(!$('vSim').hidden)renderSim();
+  for(const i of Object.keys(st.ans))delete st.pend[i];save();chips();renderQ();renderDis();if(!$('vSim').hidden)renderSim();
   const h=new Date();msg('Sincronizado às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+'. Use o mesmo nome e PIN nos outros aparelhos.','ok');
  }catch(e){msg('Não foi possível sincronizar agora. Verifique a internet e tente de novo. ('+e.message+')','err')}
  busy=false;
@@ -303,6 +456,7 @@ $('sIn').addEventListener('submit',async e=>{
 $('sNow').addEventListener('click',sync);
 $('sOut').addEventListener('click',()=>{who=null;try{localStorage.removeItem(WK)}catch(e){}showWho();msg('Você saiu. O progresso continua salvo neste aparelho; entre de novo para sincronizar.')});
 showWho();
+if(!/^https?:\/\//.test(API))$('sync').hidden=true;
 chips();renderQ();renderDis();route();
 }
 </script>
